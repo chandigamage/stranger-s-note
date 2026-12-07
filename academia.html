@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia &amp; Working Papers — Stranger's Note</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/store.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/pages.js"></script>
+</head>
+<body data-page="academia" class="min-h-screen flex flex-col">
+  <div id="site-header-mount"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+    <section class="pb-8 mb-8 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-2.5 max-w-2xl">
+        <span class="font-mono-meta text-xs uppercase tracking-widest px-2.5 py-1 rounded border pillar-academia inline-block">Desk 02 · Academia</span>
+        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-ink tracking-tight">Scholarly Essays &amp; Working Papers</h1>
+        <p class="font-prose text-base sm:text-lg text-ink-secondary">
+          Monograph notes, epistemology, urban ethnography, and preprints complete with structured abstracts and one-click BibTeX citations.
+        </p>
+      </div>
+      <a href="write.html?pillar=academia" class="px-4 py-2.5 rounded-lg bg-accent text-sm font-medium shrink-0">+ Draft Scholarly Essay</a>
+    </section>
+
+    <section class="mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div id="pillar-subfilters" class="flex flex-wrap gap-2"></div>
+      <div class="flex flex-wrap items-center gap-3">
+        <input id="pillar-search-input" type="search" placeholder="Search papers, theories, tags..." class="w-full sm:w-64 px-3.5 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-sm text-ink focus:outline-none focus:border-accent" />
+        <select id="pillar-sort-select" class="px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-sm text-ink focus:outline-none">
+          <option value="newest">Newest First</option>
+          <option value="longest">Longest Paper</option>
+          <option value="quickest">Shortest Paper</option>
+        </select>
+        <span id="pillar-results-count" class="font-mono-meta text-xs text-ink-muted"></span>
+      </div>
+    </section>
+
+    <section id="pillar-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+</body>
+</html>

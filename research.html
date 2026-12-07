@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Lab &amp; Creative Ideas — Stranger's Note</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/store.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/pages.js"></script>
+</head>
+<body data-page="research" class="min-h-screen flex flex-col">
+  <div id="site-header-mount"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+    <section class="pb-8 mb-8 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-2.5 max-w-2xl">
+        <span class="font-mono-meta text-xs uppercase tracking-widest px-2.5 py-1 rounded border pillar-research inline-block">Desk 04 · Research Lab</span>
+        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-ink tracking-tight">Research Notes &amp; Creative Ideas</h1>
+        <p class="font-prose text-base sm:text-lg text-ink-secondary">
+          A digital garden of living hypotheses, creative writing experiments, and open questions—tagged by maturity from Seedling to Evergreen.
+        </p>
+      </div>
+      <a href="write.html?pillar=research" class="px-4 py-2.5 rounded-lg bg-accent text-sm font-medium shrink-0">+ Log Research Note</a>
+    </section>
+
+    <!-- Research Filter & Posts -->
+    <section class="mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div id="pillar-subfilters" class="flex flex-wrap gap-2"></div>
+      <div class="flex flex-wrap items-center gap-3">
+        <input id="pillar-search-input" type="search" placeholder="Search hypotheses, methods, ideas..." class="w-full sm:w-64 px-3.5 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-sm text-ink focus:outline-none focus:border-accent" />
+        <select id="pillar-sort-select" class="px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-sm text-ink focus:outline-none">
+          <option value="newest">Newest First</option>
+          <option value="longest">Deepest Note</option>
+          <option value="quickest">Quickest Note</option>
+        </select>
+        <span id="pillar-results-count" class="font-mono-meta text-xs text-ink-muted"></span>
+      </div>
+    </section>
+
+    <section id="pillar-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16"></section>
+
+    <!-- Creative Sparks & Open Questions Board -->
+    <section class="surface-elevated rounded-2xl p-6 sm:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 space-y-4">
+          <span class="font-mono-meta text-xs uppercase tracking-widest text-accent">Idea Incubator</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">Capture a Creative Spark</h2>
+          <p class="text-sm text-ink-secondary leading-relaxed">
+            Record story seeds, archival questions, or half-formed theories. Promote any card to a full article draft in one click.
+          </p>
+          <form id="research-spark-form" class="space-y-3">
+            <select name="sparkCategory" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-xs font-medium text-ink focus:outline-none focus:border-accent">
+              <option value="Creative Idea">Creative Idea</option>
+              <option value="Research Question">Research Question</option>
+              <option value="Method Experiment">Method Experiment</option>
+              <option value="Archive Lead">Archive Lead</option>
+            </select>
+            <textarea name="sparkText" rows="3" required placeholder="What curiosity or creative premise is on your desk today?" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-sm text-ink focus:outline-none focus:border-accent"></textarea>
+            <button type="submit" class="w-full py-2 rounded-lg bg-accent text-sm font-medium">Save to Incubator</button>
+          </form>
+        </div>
+        <div id="research-sparks-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+</body>
+</html>

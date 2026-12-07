@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writer's Desk — Stranger's Note</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/store.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/pages.js"></script>
+</head>
+<body data-page="write" class="min-h-screen flex flex-col">
+  <div id="site-header-mount"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+    <!-- Top Studio Header -->
+    <section class="zen-hide pb-6 mb-8 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-1.5">
+        <span class="font-mono-meta text-xs uppercase tracking-widest text-accent">Local-First Editorial Studio</span>
+        <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">The Writer's Desk</h1>
+        <p class="text-sm text-ink-secondary">
+          Compose dispatches, academic essays, book reviews, or research sparks in Markdown. Saved &amp; published right inside your browser with full JSON/Markdown export.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="new-blank-btn" type="button" class="px-3.5 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-xs font-medium hover:border-strong">+ New Blank Page</button>
+        <button id="export-archive-btn" type="button" class="px-3.5 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-xs font-medium hover:border-strong">Backup Archive (.JSON)</button>
+      </div>
+    </section>
+
+    <!-- Publish Success Callout -->
+    <div id="publish-success-banner" class="hidden mb-6 p-4 rounded-xl border border-emerald-600/30 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-3">
+      <span class="text-sm font-medium text-ink">Your piece is live on Stranger's Note!</span>
+      <a id="publish-view-link" href="article.html" class="px-3.5 py-1.5 rounded-lg bg-accent text-xs font-medium">Read Published Piece →</a>
+    </div>
+
+    <!-- Main Editor Form -->
+    <form id="writer-form" class="space-y-6">
+      <input type="hidden" id="w-id" />
+
+      <!-- Metadata Grid -->
+      <div class="zen-hide surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="w-pillar" class="block font-mono-meta text-[11px] uppercase tracking-wider text-ink-muted mb-1.5">Desk / Pillar</label>
+            <select id="w-pillar" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink focus:outline-none focus:border-accent">
+              <option value="journalism">Journalism &amp; Field Dispatch</option>
+              <option value="academia">Academia &amp; Working Paper</option>
+              <option value="reviews">Book Review &amp; Criticism</option>
+              <option value="research">Research Note &amp; Creative Idea</option>
+            </select>
+          </div>
+          <div>
+            <label for="w-subcategory" class="block font-mono-meta text-[11px] uppercase tracking-wider text-ink-muted mb-1.5">Rubric / Sub-Category</label>
+            <input id="w-subcategory" type="text" placeholder="e.g., Investigative, Monograph, Literary Fiction" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label for="w-tags" class="block font-mono-meta text-[11px] uppercase tracking-wider text-ink-muted mb-1.5">Tags (comma separated)</label>
+            <input id="w-tags" type="text" placeholder="Archives, Cities, Translation" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <input id="w-title" type="text" required placeholder="Headline or Essay Title..." class="w-full px-4 py-3 rounded-xl border border-hairline bg-[var(--bg-page)] font-editorial text-2xl sm:text-3xl font-bold text-ink focus:outline-none focus:border-accent" />
+          <input id="w-subtitle" type="text" placeholder="Editorial deck / subtitle (optional)..." class="w-full px-4 py-2.5 rounded-lg border border-hairline bg-[var(--bg-page)] font-prose text-base text-ink focus:outline-none focus:border-accent" />
+          <input id="w-excerpt" type="text" placeholder="Short summary for archive cards (auto-generated from first paragraph if left blank)..." class="w-full px-4 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink focus:outline-none focus:border-accent" />
+        </div>
+
+        <!-- Adaptive Pillar Metadata -->
+        <div id="meta-journalism" class="pt-3 border-t border-hairline grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="w-location" class="block font-mono-meta text-[11px] uppercase tracking-wider text-ink-muted mb-1">Dateline / Location</label>
+            <input id="w-location" type="text" placeholder="e.g., Old Quarter · Print District" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+
+        <div id="meta-academia" class="hidden pt-3 border-t border-hairline space-y-3">
+          <div>
+            <label for="w-abstract" class="block font-mono-meta text-[11px] uppercase tracking-wider text-ink-muted mb-1">Scholarly Abstract</label>
+            <textarea id="w-abstract" rows="2" placeholder="Concise abstract summarizing argument, corpus, and contribution..." class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink focus:outline-none focus:border-accent"></textarea>
+          </div>
+          <div>
+            <label for="w-journal-ref" class="block font-mono-meta text-[11px] uppercase tracking-wider text-ink-muted mb-1">Working Paper Series / Journal Reference</label>
+            <input id="w-journal-ref" type="text" placeholder="e.g., Working Papers in Media History · Draft II" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+
+        <div id="meta-reviews" class="hidden pt-3 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="w-book-title" type="text" placeholder="Book Title" class="px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink" />
+          <input id="w-book-author" type="text" placeholder="Book Author" class="px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink" />
+          <input id="w-book-publisher" type="text" placeholder="Publisher & Year" class="px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink" />
+          <select id="w-book-genre" class="px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink">
+            <option value="Literary Fiction">Literary Fiction</option>
+            <option value="History & Economics">History &amp; Economics</option>
+            <option value="Philosophy & Theory">Philosophy &amp; Theory</option>
+            <option value="Journalism & Essays">Journalism &amp; Essays</option>
+          </select>
+          <input id="w-book-verdict" type="text" placeholder="Verdict (e.g., 4.5 / 5)" class="px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink" />
+        </div>
+
+        <div id="meta-research" class="hidden pt-3 border-t border-hairline grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="w-research-maturity" class="block font-mono-meta text-[11px] uppercase tracking-wider text-ink-muted mb-1">Note Maturity</label>
+            <select id="w-research-maturity" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink">
+              <option value="Seedling">Seedling (Early Spark)</option>
+              <option value="Budding">Budding (In Progress)</option>
+              <option value="Evergreen">Evergreen (Synthesized)</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label for="w-research-hypothesis" class="block font-mono-meta text-[11px] uppercase tracking-wider text-ink-muted mb-1">Core Hypothesis / Question</label>
+            <input id="w-research-hypothesis" type="text" placeholder="What central question or creative thesis does this note test?" class="w-full px-3 py-2 rounded-lg border border-hairline bg-[var(--bg-page)] text-sm text-ink" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar & Writing Split Pane -->
+      <div class="surface-card rounded-2xl overflow-hidden zen-expand">
+        <div class="px-4 py-2.5 border-b border-hairline bg-[var(--bg-elevated)]/60 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-md-insert="## TEXT" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs font-semibold hover:border-strong">H2</button>
+            <button type="button" data-md-insert="### TEXT" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs font-semibold hover:border-strong">H3</button>
+            <button type="button" data-md-insert="**TEXT**" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs font-bold hover:border-strong">B</button>
+            <button type="button" data-md-insert="*TEXT*" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs italic hover:border-strong">I</button>
+            <button type="button" data-md-insert="\n> TEXT\n" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs hover:border-strong">Quote</button>
+            <button type="button" data-md-insert="\n- TEXT" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs hover:border-strong">List</button>
+            <button type="button" data-md-insert="\n---\n" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs hover:border-strong">Rule</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="w-word-count" class="font-mono-meta text-xs text-ink-muted mr-2">0 words · 1 min read</span>
+            <button id="toggle-preview-btn" type="button" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs font-medium hover:border-strong">Toggle Preview</button>
+            <button id="toggle-zen-btn" type="button" class="px-2.5 py-1 rounded border border-hairline bg-[var(--bg-surface)] text-xs font-medium hover:border-strong">Zen Mode</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
+          <div class="p-4 sm:p-5">
+            <textarea id="w-content" rows="18" required placeholder="Begin writing your dispatch, essay, book review, or research notes in Markdown...&#10;&#10;## I. Opening&#10;&#10;Write freely." class="w-full h-full min-h-[420px] bg-transparent font-prose text-base sm:text-lg text-ink leading-relaxed focus:outline-none resize-y"></textarea>
+          </div>
+          <div id="w-preview-wrapper" class="p-5 sm:p-6 bg-[var(--bg-page)]/40 max-h-[560px] overflow-y-auto">
+            <div class="font-mono-meta text-[10px] uppercase tracking-widest text-ink-muted mb-3">Live Typeset Preview</div>
+            <div id="w-preview-pane" class="prose-editorial text-base"></div>
+          </div>
+        </div>
+
+        <div class="px-5 py-4 border-t border-hairline bg-[var(--bg-elevated)]/40 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-ink-muted">Stored privately in your browser's localStorage until exported.</span>
+          <div class="flex items-center gap-3">
+            <button id="save-draft-btn" type="button" class="px-4 py-2 rounded-lg border border-hairline bg-[var(--bg-surface)] text-sm font-medium text-ink hover:border-strong">Save as Draft</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-accent text-sm font-semibold shadow-sm">Publish to Site</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Archive Manager -->
+    <section class="zen-hide mt-14 space-y-4">
+      <div class="flex items-baseline justify-between border-b border-hairline pb-3">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-ink">Manage Manuscripts &amp; Drafts</h2>
+          <p class="text-xs text-ink-muted">Edit any published essay or resume an unpublished draft.</p>
+        </div>
+      </div>
+      <div id="writer-posts-list" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+</body>
+</html>
